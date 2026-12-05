@@ -1,50 +1,49 @@
 # Tiny Tapeout project information
 project:
-  title:        "Dynamic-Precision MAC"
-  author:       "Your Name"
-  discord:      ""
-  description:  "Dynamic-precision MAC (A8/A4 x W8/W4) with 5x5 sub-multipliers, 1x32/2x16 saturating accumulator, and narrow-operand counter"
-  language:     "Verilog"
-  clock_hz:     0
-
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  title: "Dynamic-Precision MAC (INT8/INT4, split-carry saturating accumulator)"
+  author: "N Akshay Urs, Pranjana Srivastava, Sameer Tallapragada, RV College Of Engineering"
+  discord: ""
+  description: "Dynamic-precision MAC: activation and weight precision (8/4-bit) chosen independently on four shared 5x5 multipliers, split-carry 2x16 / 1x32 saturating accumulator with sticky per-lane saturation flags, narrow-operand profiling counter and int8 requantization readout."
+  language: "Verilog"
+  clock_hz: 10000000
+ 
   tiles: "1x1"
-
-  # Top module name must start with "tt_um_"
   top_module: "tt_um_dyn_prec_mac"
-
-  # Source files in ./src (list each file separately)
+ 
   source_files:
-    - "project.v"
-
-  # Pinout mapped to tt_um_dyn_prec_mac ports
-  pinout:
-    # Inputs (operand byte A, W, or config[4:0] depending on cmd)
-    ui[0]: "data_in[0] (A[0] / W[0] / cfg[0]=A4)"
-    ui[1]: "data_in[1] (A[1] / W[1] / cfg[1]=W4)"
-    ui[2]: "data_in[2] (A[2] / W[2] / cfg[2]=SA)"
-    ui[3]: "data_in[3] (A[3] / W[3] / cfg[3]=clamp8)"
-    ui[4]: "data_in[4] (A[4] / W[4] / cfg[4]=rd_ncnt)"
-    ui[5]: "data_in[5] (A[5] / W[5])"
-    ui[6]: "data_in[6] (A[6] / W[6])"
-    ui[7]: "data_in[7] (A[7] / W[7])"
-
-    # Outputs (readout: ncnt, clamped int8, or selected acc byte)
-    uo[0]: "out[0]"
-    uo[1]: "out[1]"
-    uo[2]: "out[2]"
-    uo[3]: "out[3]"
-    uo[4]: "out[4]"
-    uo[5]: "out[5]"
-    uo[6]: "out[6]"
-    uo[7]: "out[7]"
-
-    # Bidirectional pins (uio[4:0] inputs; uio[7:6] driven outputs; uio[5] unused)
-    uio[0]: "cmd[0]"
-    uio[1]: "cmd[1]"
-    uio[2]: "cmd[2]"
-    uio[3]: "byte_sel[0]"
-    uio[4]: "byte_sel[1]"
-    uio[5]: ""
-    uio[6]: "sat_lo (out)"
-    uio[7]: "sat_hi / sat (out)"
+    - "tt_um_dyn_prec_mac.v"
+ 
+# Pinout (cmd on uio[2:0], byte select on uio[4:3])
+pinout:
+  # Inputs
+  ui[0]: "DATA0"
+  ui[1]: "DATA1"
+  ui[2]: "DATA2"
+  ui[3]: "DATA3"
+  ui[4]: "DATA4"
+  ui[5]: "DATA5"
+  ui[6]: "DATA6"
+  ui[7]: "DATA7"
+ 
+  # Outputs
+  uo[0]: "OUT0"
+  uo[1]: "OUT1"
+  uo[2]: "OUT2"
+  uo[3]: "OUT3"
+  uo[4]: "OUT4"
+  uo[5]: "OUT5"
+  uo[6]: "OUT6"
+  uo[7]: "OUT7"
+ 
+  # Bidirectional pins
+  uio[0]: "CMD0"
+  uio[1]: "CMD1"
+  uio[2]: "CMD2"
+  uio[3]: "BSEL0"
+  uio[4]: "BSEL1"
+  uio[5]: ""
+  uio[6]: "SAT_LO (output)"
+  uio[7]: "SAT_HI (output)"
+ 
+# Do not change!
+yaml_version: 6

@@ -3,7 +3,7 @@ project:
   title: "Dynamic-Precision MAC (INT8/INT4, split-carry saturating accumulator)"
   author: "N Akshay Urs, Pranjana Srivastava, Sameer Tallapragada, RV College Of Engineering"
   discord: ""
-  description: "Dynamic-precision MAC: activation and weight precision (8/4-bit) chosen independently on four shared 5x5 multipliers, split-carry 2x16 / 1x32 saturating accumulator with sticky per-lane saturation flags, narrow-operand profiling counter and int8 requantization readout."
+  description: "Dynamic-precision MAC : activation and weight precision (8/4-bit) chosen independently on four shared 5x5 multipliers, split-carry 2x16 / 1x32 saturating accumulator with sticky per-lane saturation flags, narrow-operand profiling counter and int8 requantization readout."
   language: "Verilog"
   clock_hz: 10000000
  

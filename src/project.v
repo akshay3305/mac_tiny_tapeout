@@ -4,7 +4,7 @@
 // four shared 5x5 sub-multipliers, split-carry 2x16 / 1x32 saturating accumulator,
 // per-lane sticky saturation, narrow-operand profiling counter, int8 requant readout.
 (* use_dsp = "no" *)   // keep the tiny 5x5 multipliers in LUTs on Xilinx model name updated
-module tt_um_dyn_mac (
+module tt_um_dyn_prec_mac (
     input  wire [7:0] ui_in,    // operand byte (A, W, or config)
     output wire [7:0] uo_out,   // readout
     input  wire [7:0] uio_in,   // [2:0] cmd, [4:3] byte_sel

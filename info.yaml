@@ -11,7 +11,7 @@ project:
   top_module: "tt_um_dyn_prec_mac"
  
   source_files:
-    - "tt_um_dyn_prec_mac.v"
+    - "project.v"
  
 # Pinout (cmd on uio[2:0], byte select on uio[4:3])
 pinout:
